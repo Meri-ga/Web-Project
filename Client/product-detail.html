@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    <meta charset="UTF-8" />
+    <title>Product Details</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="style.css">
+    <script  src="product.js"></script>
+    
+</head>
+<body>
+    <div class="c"></div>
+    <section id="header">
+        <a href="#"><img src="img/Diba.png"
+            width="80 px"
+            height="80 px"
+            class="left-img" alt="">
+        </a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                         <div class="shopingBasket">  
+                    <li>
+                         <i class="ri-shopping-bag-line"></i>
+                        <span class="quantity">0</span>
+                    </a></li> </div> 
+                    <li><a href="http://localhost:3021/login">Log In</a></li>
+            </ul>
+        </div>
+    </section>
+
+    <div class="product-detail-container">
+        <div class="detail-image">
+            <img id="product-image" src="img/"  alt="">
+        </div>
+        <div class="detail-info">
+        <h2 id="product-title"></h2>
+        <div class="price" id="product-price"></div>
+        <div id="product-description"></div>
+        <div class="sizes" id="product-sizes"></div>
+        <button class="btn">Add to Cart</button>
+    </div>
+</div>
+        <script>
+        document.addEventListener('DOMContentLoaded', function() {
+                const product = JSON.parse(localStorage.getItem('selectedProduct'));
+                if(!product){
+                    document.body.innerHTML="<h2> err</h2>"
+                    return;
+                }
+
+        document.getElementById("product-image").src=" img/"+product.Image;
+        document.getElementById("product-title").textContent=product.title;
+        document.getElementById("product-price").textContent=product.price + "Rial";
+        document.getElementById("product-description").textContent=product.description;
+        document.getElementById("product-sizes").textContent= product.sizes.join(",");
+
+
+        const sizesContainer = document.getElementById("product-sizes");
+        if (product.sizes) {
+            const sizesArray = product.sizes.split(",").map(size => size.trim());
+            sizesArray.forEach(size => {
+                const sizeButton = document.createElement("button");
+                sizeButton.textContent = size;
+                sizeButton.classList.add("size-button");
+                sizesContainer.appendChild(sizeButton);
+            });
+        }
+
+        const addToCartBtn = document.getElementById("add-to-cart-btn");
+        if (addToCartBtn) {
+            addToCartBtn.addEventListener("click", () => {
+                // اضافه کردن محصول به سبد خرید با استفاده از id
+                addToCart(product.id - 1); 
+                // بسته به ساختار شما، ممکن است نیاز باشد این تابع را در فایل script.js تعریف کنید.
+            });
+        }
+
+
+        });
+        </script>
+
+    <div class="cart">
+        <h3>Your Cart</h3>
+        <ul class="productList"></ul>
+
+        <div class="checkout">
+            <div class="totalPrice"><small>Subtotal (0 items) Rial </small></div>
+            <div class="close">Close</div>
+        </div>
+    </div>
+    
+<script  src="script.js"></script>
+<script src="index.js"></script>
+</body>
+</html>

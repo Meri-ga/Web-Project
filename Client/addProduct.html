@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" dir="auto">
+<head>
+    <meta charset="UTF-8" />
+    <title>DibaShop</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/remixicon@4.5.0/fonts/remixicon.css">
+    <link rel="stylesheet" href="style.css">
+    
+</head>
+<body>
+    <div class="c"></div>
+    <section id="header">
+        <a href="#"><img src="img/Diba.png"
+            width="80 px"
+            height="80 px"
+            class="left-img" alt="">
+        </a>
+        <div>
+            <ul id="navbar">
+                <li><a href="index.html">Home</a></li>
+                         <div class="shopingBasket">  
+                    <li>
+                         <i class="ri-shopping-bag-line"></i>
+                        <span class="quantity">0</span>
+                    </a></li> </div> 
+                    <li><a href="http://localhost:3021/login">Log In</a></li>
+                     <li><a href="#" id="show-add-product-form">Add Product</a></li> 
+            </ul>
+        </div>
+
+    </section>
+
+
+<div class="add-product-form"
+id="add-product-form">
+<h3 class="p">Add New Product</h3>
+      <div class="addminProduct-form">
+        <label for="new-product-name">Name:</label>
+        <input type="text" id="new-product-name" />
+        <div class="error-message" id="error-name"></div>
+        <label for="new-product-price">Price (Rial):</label>
+        <input type="number" id="new-product-price" />
+        <div class="error-message" id="error-price"></div>
+        <label for="new-product-description">Description:</label>
+        <input type="text" id="new-product-description"></input>
+        <div class="error-message" id="error-description"></div>
+      <button class="save-product" id="add-product-btn">Add Product</button>
+      <div class="success-message" id="success-message"></div>
+      <button type="button" class="close-add-product-form" id="close-add-product-form" ><a href="index.html"></a><script>document.getElementById('close-add-product-form').onclick=
+function(){
+    window.location.href="index.html"
+};</script>Close</button>
+    </div>  
+    </div>    
+
+    <div class="cart">
+        <h3>Your Cart</h3>
+        <ul class="productList"></ul>
+
+        <div class="checkout">
+            <div class="totalPrice"><small>Subtotal (0 items) Rial </small></div>
+            <div class="close">Close</div>
+        </div>
+    </div>
+    
+<script  src="script.js"></script>
+<html src="product-detail.html"></html>
+</body>
+</html>
